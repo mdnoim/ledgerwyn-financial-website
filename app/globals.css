@@ -1,0 +1,254 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-work-sans), ui-sans-serif, system-ui, sans-serif;
+
+  --color-green: #1d4a40;
+  --color-green-deep: #163b33;
+  --color-lime: #b5e61d;
+  --color-lime-soft: #c4ee45;
+  --color-paper: #f5f3ef;
+  --color-ink: #14332c;
+  --color-moss: #4a635b;
+  --color-mist: #c9d9d3;
+  --color-rule: #d5dad4;
+  --color-field: #7f938c;
+  --color-alert: #a33a1c;
+
+  /* Chart pair, checked for color-blind separation and 3:1 contrast on white. */
+  --color-income: #066b47;
+  --color-expense: #c68032;
+
+  /* Brighter pair for the monthly bars, checked the same way. */
+  --color-bar-income: #5ccb8f;
+  --color-bar-expense: #d93a2f;
+
+  --color-mint: #c3efd2;
+  --color-alert-soft: #ffb9a8;
+
+  --radius-panel: 1.75rem;
+  --radius-card: 1.25rem;
+}
+
+/* Registered so the value is worked out once, on the hero panel, and inherited as pixels. */
+@property --inset {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 20px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+  body {
+    background: #fff;
+    color: var(--color-ink);
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button,
+  summary,
+  select,
+  input[type="range"] {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-green);
+    outline-offset: 3px;
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-lime);
+  }
+  .on-dark .on-light :focus-visible {
+    outline-color: var(--color-green);
+  }
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 88rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+/* Starts a panel's content on the same vertical line as the header logo. */
+@utility panel-inset {
+  --inset: 1.25rem;
+  padding-inline: var(--inset);
+  @media (width >= 48rem) {
+    --inset: max(1.5rem, calc((100cqw - 88rem) / 2 + 2.5rem));
+  }
+}
+
+@utility display {
+  font-size: clamp(2rem, 1.35rem + 2.5vw, 3.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  font-weight: 450;
+}
+
+/* Two thin lines: how a ledger marks a final total. */
+@utility total-line {
+  border-bottom: 3px double currentColor;
+  padding-bottom: 0.2em;
+}
+
+/*
+ * Headline set on ruled paper: one rule per line of text. Letters carry
+ * different blank space on their left, so each line is pulled back by its own
+ * amount (--pull) and all lines start on the same edge. The small lift centers
+ * the letters between the rules.
+ */
+.ruled {
+  --lh: 1.2em;
+  border-top: 1px solid rgb(255 255 255 / 0.17);
+  line-height: var(--lh);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(var(--lh) - 1px),
+    rgb(255 255 255 / 0.17) calc(var(--lh) - 1px),
+    rgb(255 255 255 / 0.17) var(--lh)
+  );
+}
+
+.ruled > span {
+  position: relative;
+  top: -0.1em;
+}
+
+.flush > span {
+  display: block;
+  white-space: nowrap;
+  margin-left: calc(var(--pull, 0) * -1em);
+}
+
+/* Range input */
+.slider {
+  appearance: none;
+  width: 100%;
+  height: 28px;
+  background: transparent;
+  --fill: 0%;
+  --track: var(--color-rule);
+  --bar: var(--color-green);
+}
+.slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(to right, var(--bar) var(--fill), var(--track) var(--fill));
+}
+.slider::-moz-range-track {
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(to right, var(--bar) var(--fill), var(--track) var(--fill));
+}
+.slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  margin-top: -10px;
+  border-radius: 50%;
+  background: var(--color-green);
+  border: 5px solid #fff;
+  box-shadow: 0 0 0 1.5px var(--color-green);
+}
+.slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--color-green);
+  border: 5px solid #fff;
+  box-shadow: 0 0 0 1.5px var(--color-green);
+}
+
+.on-dark .slider {
+  --track: rgb(255 255 255 / 0.25);
+  --bar: var(--color-lime);
+}
+.on-dark .slider::-webkit-slider-thumb {
+  background: var(--color-lime);
+  border-color: var(--color-green);
+  box-shadow: 0 0 0 1.5px var(--color-lime);
+}
+.on-dark .slider::-moz-range-thumb {
+  background: var(--color-lime);
+  border-color: var(--color-green);
+  box-shadow: 0 0 0 1.5px var(--color-lime);
+}
+
+/* Accordion rows open smoothly where the browser supports it. */
+.row-details {
+  interpolate-size: allow-keywords;
+}
+.row-details::details-content {
+  height: 0;
+  overflow: clip;
+  transition:
+    height 0.35s ease,
+    content-visibility 0.35s allow-discrete;
+}
+.row-details[open]::details-content {
+  height: auto;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+
+@keyframes post-entry {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+.post-entry {
+  animation: post-entry 0.45s ease-out;
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+.fade {
+  animation: fade 0.45s ease-out;
+}
+
+dialog::backdrop {
+  background: rgb(20 51 44 / 0.6);
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after,
+  ::details-content {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.select {
+  appearance: none;
+  padding-right: 3rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d4a40' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-position: right 1rem center;
+  background-repeat: no-repeat;
+  background-size: 1.25rem;
+}
